@@ -4,23 +4,25 @@ const CATALOG = {
   site: { email: 'wondernestcontact@gmail.com', whatsapp: '6285148390466', instagram: 'wondernest.kid', tiktok: 'wondernest.kid', youtube: 'wondernest.family' }, // whatsapp: 62812xxxxxxx. Yang kosong tidak ditampilkan.
   checkout: 'link',       // 'api' = keranjang jadi satu link lynk.id (butuh LYNK_API_KEY di server). 'link' = pakai lynkUrl per produk.
   showPdfSample: true,    // tombol unduh contoh PDF
-  /* BUKU PERSONAL: produk utama. Pembeli isi data dan bayar di situs, lalu datanya terkirim ke WhatsApp (site.whatsapp).
-     lynkUrl: link produk Buku Personal di lynk.id. Selama kosong, pesanan tetap masuk ke WhatsApp dan link bayar dikirim lewat chat.
+  /* BUKU PERSONAL: produk utama. Pembeli isi data di situs, lalu datanya terkirim ke WhatsApp (site.whatsapp).
+     Foto dan pembayaran (transfer manual) diurus di chat. Kalau nanti mau dibayar di lynk.id, isi lynkUrl.
+     price = edisi Mini. hargaLengkap = edisi Lengkap, hanya untuk tema yang punya angka "lengkap" (jumlah halamannya).
+     hargaTemaKedua = tambahan untuk satu buku Mini lagi dengan anak yang sama. maksRevisi = batas perbaikan karakter.
      Sampul: img/personal/ID.webp. Contoh halaman: contoh/personal-ID-1.webp sampai -5. */
   personal: {
-    price: 24000, lynkUrl: '', halaman: 12, samples: 5, tampil: true,
+    price: 24000, hargaLengkap: 39000, hargaTemaKedua: 15000, maksRevisi: 2, lynkUrl: '', halaman: 12, samples: 5, tampil: true,
     books: [
-      { id: 'ramadan', name: 'My Happy Ramadan', tema: 'Ramadan', line: 'Lentera puasa 30 hari, bintang salat, dan bingo kebaikan.',
+      { id: 'ramadan', name: 'My Happy Ramadan', tema: 'Ramadan', lengkap: 52, line: 'Lentera puasa 30 hari, bintang salat, dan bingo kebaikan.',
         isi: ['Halaman nama si kecil', 'Lentera puasa 30 hari', 'Bintang salat lima waktu', 'Bingo kebaikan', 'Jurnal Ramadan', 'Berhitung', 'Labirin', 'Piring berbuka', 'Mewarnai', 'Mencari gambar', 'Sertifikat'] },
-      { id: 'hewan', name: 'My Animal Friends', tema: 'Hewan', line: 'Si kecil pakai kostum singa, panda, dan gajah.',
+      { id: 'hewan', name: 'My Animal Friends', tema: 'Hewan', lengkap: 60, line: 'Si kecil pakai kostum singa, panda, dan gajah.',
         isi: ['Halaman nama si kecil', 'Kenalan dengan temanya', 'Berhitung', 'Menebalkan garis', 'Mencocokkan bayangan', 'Labirin', 'Mewarnai', 'Mencari gambar', 'Gerak badan', 'Gunting dan susun puzzle', 'Sertifikat'] },
       { id: 'laut', name: 'My Ocean Adventure', tema: 'Laut', line: 'Menyelam, menghitung ikan, lalu menyusun puzzle laut.',
         isi: ['Halaman nama si kecil', 'Kenalan dengan temanya', 'Berhitung', 'Menebalkan garis', 'Mencocokkan bayangan', 'Labirin', 'Mewarnai', 'Mencari gambar', 'Gerak badan', 'Gunting dan susun puzzle', 'Sertifikat'] },
       { id: 'kendaraan', name: 'Go, Go, Vehicles!', tema: 'Kendaraan', line: 'Jadi pemadam, pembalap, dan pilot dalam satu buku.',
         isi: ['Halaman nama si kecil', 'Kenalan dengan temanya', 'Berhitung', 'Menebalkan garis', 'Mencocokkan bayangan', 'Labirin', 'Mewarnai', 'Mencari gambar', 'Gerak badan', 'Gunting dan susun puzzle', 'Sertifikat'] },
-      { id: 'dino', name: 'My Dino Adventure', tema: 'Dino', line: 'Masuk negeri dino dan bantu si leher panjang.',
+      { id: 'dino', name: 'My Dino Adventure', tema: 'Dino', lengkap: 45, line: 'Masuk negeri dino dan bantu si leher panjang.',
         isi: ['Halaman nama si kecil', 'Kenalan dengan temanya', 'Berhitung', 'Menebalkan garis', 'Mencocokkan bayangan', 'Labirin', 'Mewarnai', 'Mencari gambar', 'Gerak badan', 'Gunting dan susun puzzle', 'Sertifikat'] },
-      { id: 'sekolah', name: 'Ready for School', tema: 'Siap sekolah', line: 'Latihan huruf, angka, pola, dan labirin pertama.',
+      { id: 'sekolah', name: 'Ready for School', tema: 'Siap sekolah', lengkap: 120, line: 'Latihan huruf, angka, pola, dan labirin pertama.',
         isi: ['Halaman nama si kecil', 'Mewarnai diri sendiri', 'Menebalkan garis', 'Menulis huruf', 'Menulis angka', 'Berhitung', 'Melanjutkan pola', 'Mencari gambar', 'Labirin', 'Gerak badan', 'Sertifikat'] }
     ]
   },

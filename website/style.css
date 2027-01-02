@@ -129,3 +129,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--cream);max-width:non
 @media(max-width:560px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .bayar{display:grid;gap:8px;justify-items:end}.bayar .btn{padding:8px 16px;font-size:16px;min-height:44px}
+
+/* edisi Mini dan Lengkap */
+.chips.two{display:grid;grid-template-columns:1fr 1fr}.chips.two .chip span{border-radius:16px;font:600 16px/1.4 Nunito;height:100%}.chips.two b{display:block;font:600 18px/1.3 Fredoka}
+.pages-n{font-weight:800;font-size:15px;margin-bottom:12px}.lanjut{margin:0;padding-left:22px;display:grid;gap:8px}.info .price+.price{margin-top:-8px}
