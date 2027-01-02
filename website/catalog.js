@@ -19,12 +19,12 @@ const CATALOG = {
   },
   /* Tulis tampil: false untuk menyembunyikan produk yang belum ada di lynk.id. */
   bundles: [
-    /* Urutkan dari paket kecil ke besar. Harga paket di bawah masih usulan. */
-    { id: 'paket123', name: 'Paket 3 Buku (001–003)', price: 49900, blockId: '', lynkUrl: '', tampil: true,
+    /* Urutkan dari paket kecil ke besar. */
+    { id: 'paket123', name: 'Paket 3 Buku (001–003)', price: 45000, blockId: '', lynkUrl: '', tampil: true,
       contains: ['preschool', 'thinkers', 'math'], note: '150 halaman dan 128 aktivitas: dasar prasekolah, berpikir, dan berhitung.' },
-    { id: 'paket456', name: 'Paket 3 Buku (004–006)', price: 49900, blockId: '', lynkUrl: '', tampil: true,
+    { id: 'paket456', name: 'Paket 3 Buku (004–006)', price: 45000, blockId: '', lynkUrl: '', tampil: true,
       contains: ['phonics', 'busy', 'feelings'], note: '150 halaman, 129 aktivitas, dan 268 kartu: huruf dan bunyi, main kartu, dan mengenal perasaan.' },
-    { id: 'paket6', name: 'Paket Lengkap 6 Buku (001–006)', price: 97900, blockId: '', lynkUrl: '', tampil: true,
+    { id: 'paket6', name: 'Paket Lengkap 6 Buku (001–006)', price: 79000, blockId: '', lynkUrl: '', tampil: true,
       contains: ['preschool', 'thinkers', 'math', 'phonics', 'busy', 'feelings'], note: '300 halaman, 257 aktivitas, dan 268 kartu: seluruh Core Collection.' }
   ],
   books: [
