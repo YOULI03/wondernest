@@ -89,8 +89,12 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--cream);max-width:non
 .prose .in{max-width:760px}.prose h2{font-size:27px;margin:36px 0 10px}.prose p,.prose li{margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* dua paket berdampingan */
+/* kartu paket */
 .packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}.pack #packs{align-items:stretch}.packcard{background:#fff;border-radius:var(--r);padding:clamp(20px,3vw,34px);display:flex;flex-direction:column}.packcard h3{font-size:clamp(23px,2.4vw,30px);margin-bottom:10px}.packcard .big{margin-top:auto;padding-top:18px}.packcard .btn{align-self:flex-start}
 .fan.n5 img{width:27%;margin-left:-10%}.fan.n5 img:first-child{margin-left:0}.fan.n5 img:nth-child(3){transform:translateY(-14px)}.fan.n5 img:nth-child(4){transform:translateY(-8px) rotate(4deg)}.fan.n5 img:nth-child(5){transform:rotate(9deg)}
 .pack .in.wide{display:block}[hidden]{display:none!important}
 @media(max-width:820px){.packs{grid-template-columns:minmax(0,1fr)}.packcard .btn{align-self:stretch}}
+
+.core{font-weight:800;font-size:15px;margin-bottom:6px}
+@media(min-width:1000px){.packs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fan.n6{padding:28px 0 32px}.fan.n6 img{width:25%;margin-left:-10.5%}.fan.n6 img:first-child{margin-left:0;transform:rotate(-8deg)}.fan.n6 img:nth-child(2){transform:translateY(-8px) rotate(-5deg)}.fan.n6 img:nth-child(3){transform:translateY(-13px) rotate(-2deg)}.fan.n6 img:nth-child(4){transform:translateY(-13px) rotate(2deg)}.fan.n6 img:nth-child(5){transform:translateY(-8px) rotate(5deg)}.fan.n6 img:nth-child(6){transform:rotate(8deg)}

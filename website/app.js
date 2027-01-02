@@ -58,7 +58,7 @@ function openBook(id) {
 /* kartu buku */
 const grid = $('#books');
 if (grid) {
-  grid.innerHTML = books.map(b => `<article class="book" data-id="${b.id}"><div class="top ${b.color}"><button class="cover" data-view="${b.id}" aria-label="Lihat contoh ${b.name}"><img src="${cover(b.id)}" alt="Sampul ${b.name}" width="640" height="905"></button></div><div class="txt"><h3>${b.name}${b.baru ? ' <span class="new">Baru</span>' : ''}</h3><p>${b.line}</p><p>${isi(b)}</p><div class="price">${rp(b.price)}</div><button class="btn" data-add="${b.id}"></button><button class="btn alt" data-view="${b.id}">Lihat contoh</button><a class="more" href="${base}buku/${b.id}.html">Detail buku</a></div></article>`).join('');
+  grid.innerHTML = books.map(b => `<article class="book" data-id="${b.id}"><div class="top ${b.color}"><button class="cover" data-view="${b.id}" aria-label="Lihat contoh ${b.name}"><img src="${cover(b.id)}" alt="Sampul ${b.name}" width="640" height="905"></button></div><div class="txt">${b.core ? `<div class="core">${b.core}</div>` : ''}<h3>${b.name}${b.baru ? ' <span class="new">Baru</span>' : ''}</h3><p>${b.line}</p><p>${isi(b)}</p><div class="price">${rp(b.price)}</div><button class="btn" data-add="${b.id}"></button><button class="btn alt" data-view="${b.id}">Lihat contoh</button><a class="more" href="${base}buku/${b.id}.html">Detail buku</a></div></article>`).join('');
   $('#pick').innerHTML = books.map(b => `<button aria-pressed="false" data-pick="${b.id}">${b.like}</button>`).join('');
 }
 const packs = $('#packs');
