@@ -1,0 +1,13 @@
+# Supaya Netlify memakai folder website walaupun Base directory di dashboard kosong.
+[build]
+  base = "website"
+  publish = "."
+  functions = "netlify/functions"
+[[redirects]]
+  from = "/api/cart"
+  to = "/.netlify/functions/cart"
+  status = 200
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
