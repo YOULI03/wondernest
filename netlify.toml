@@ -1,8 +1,15 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 # Supaya Netlify memakai folder website walaupun Base directory di dashboard kosong.
+# The site lives in website/. It is plain HTML/CSS/JS, so there is no build command.
+# Paths below are relative to `base`.
 [build]
   base = "website"
   publish = "."
   functions = "netlify/functions"
+
+# The rules below repeat website/netlify.toml. Netlify applies that copy, because it is
+# in the base directory, so change the rules there and keep these in sync.
 [[redirects]]
   from = "/api/cart"
   to = "/.netlify/functions/cart"
