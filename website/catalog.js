@@ -10,12 +10,18 @@ const CATALOG = {
   personal: {
     price: 24000, lynkUrl: '', halaman: 12, samples: 5, tampil: true,
     books: [
-      { id: 'ramadan', name: 'My Happy Ramadan', tema: 'Ramadan', line: 'Lentera puasa 30 hari, bintang salat, dan bingo kebaikan.' },
-      { id: 'hewan', name: 'My Animal Friends', tema: 'Hewan', line: 'Si kecil pakai kostum singa, panda, dan gajah.' },
-      { id: 'laut', name: 'My Ocean Adventure', tema: 'Laut', line: 'Menyelam, menghitung ikan, lalu menyusun puzzle laut.' },
-      { id: 'kendaraan', name: 'Go, Go, Vehicles!', tema: 'Kendaraan', line: 'Jadi pemadam, pembalap, dan pilot dalam satu buku.' },
-      { id: 'dino', name: 'My Dino Adventure', tema: 'Dino', line: 'Masuk negeri dino dan bantu si leher panjang.' },
-      { id: 'sekolah', name: 'Ready for School', tema: 'Siap sekolah', line: 'Latihan huruf, angka, pola, dan labirin pertama.' }
+      { id: 'ramadan', name: 'My Happy Ramadan', tema: 'Ramadan', line: 'Lentera puasa 30 hari, bintang salat, dan bingo kebaikan.',
+        isi: ['Halaman nama si kecil', 'Lentera puasa 30 hari', 'Bintang salat lima waktu', 'Bingo kebaikan', 'Jurnal Ramadan', 'Berhitung', 'Labirin', 'Piring berbuka', 'Mewarnai', 'Mencari gambar', 'Sertifikat'] },
+      { id: 'hewan', name: 'My Animal Friends', tema: 'Hewan', line: 'Si kecil pakai kostum singa, panda, dan gajah.',
+        isi: ['Halaman nama si kecil', 'Kenalan dengan temanya', 'Berhitung', 'Menebalkan garis', 'Mencocokkan bayangan', 'Labirin', 'Mewarnai', 'Mencari gambar', 'Gerak badan', 'Gunting dan susun puzzle', 'Sertifikat'] },
+      { id: 'laut', name: 'My Ocean Adventure', tema: 'Laut', line: 'Menyelam, menghitung ikan, lalu menyusun puzzle laut.',
+        isi: ['Halaman nama si kecil', 'Kenalan dengan temanya', 'Berhitung', 'Menebalkan garis', 'Mencocokkan bayangan', 'Labirin', 'Mewarnai', 'Mencari gambar', 'Gerak badan', 'Gunting dan susun puzzle', 'Sertifikat'] },
+      { id: 'kendaraan', name: 'Go, Go, Vehicles!', tema: 'Kendaraan', line: 'Jadi pemadam, pembalap, dan pilot dalam satu buku.',
+        isi: ['Halaman nama si kecil', 'Kenalan dengan temanya', 'Berhitung', 'Menebalkan garis', 'Mencocokkan bayangan', 'Labirin', 'Mewarnai', 'Mencari gambar', 'Gerak badan', 'Gunting dan susun puzzle', 'Sertifikat'] },
+      { id: 'dino', name: 'My Dino Adventure', tema: 'Dino', line: 'Masuk negeri dino dan bantu si leher panjang.',
+        isi: ['Halaman nama si kecil', 'Kenalan dengan temanya', 'Berhitung', 'Menebalkan garis', 'Mencocokkan bayangan', 'Labirin', 'Mewarnai', 'Mencari gambar', 'Gerak badan', 'Gunting dan susun puzzle', 'Sertifikat'] },
+      { id: 'sekolah', name: 'Ready for School', tema: 'Siap sekolah', line: 'Latihan huruf, angka, pola, dan labirin pertama.',
+        isi: ['Halaman nama si kecil', 'Mewarnai diri sendiri', 'Menebalkan garis', 'Menulis huruf', 'Menulis angka', 'Berhitung', 'Melanjutkan pola', 'Mencari gambar', 'Labirin', 'Gerak badan', 'Sertifikat'] }
     ]
   },
   /* Tulis tampil: false untuk menyembunyikan produk yang belum ada di lynk.id. */

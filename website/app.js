@@ -61,7 +61,6 @@ function openBook(id) {
 /* buku personal: isi data di sini, bayar di lynk.id, lalu datanya dikirim ke WhatsApp. Foto anak tidak pernah lewat situs ini. */
 const PS = C.personal, themes = PS && PS.tampil !== false && C.site.whatsapp ? PS.books : [];
 const payUrl = PS && /^https:\/\/([\w-]+\.)*lynk\.id\//.test(PS.lynkUrl) ? PS.lynkUrl : '';
-const orderBtn = b => `<button class="btn" data-order="${b.id}">Pesan buku ini</button>`;
 const wa = t => `https://wa.me/${C.site.whatsapp}?text=${encodeURIComponent(t)}`, esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 /* isian hanya disimpan sementara di tab ini, supaya tidak hilang saat pembeli membuka lynk.id */
 let draft = {}; try { draft = JSON.parse(sessionStorage.wnOrder || '{}'); } catch {}
@@ -71,9 +70,10 @@ const od = $('#order');
 function openOrder(id) {
   if (id && draft.terkirim) draft = { ortu: draft.ortu, email: draft.email };
   if (id) draft.tema = id;
+  const now = themes.find(x => x.id === draft.tema) || themes[0]; draft.tema = now.id;
   const v = k => esc(draft[k] || ''), opt = (k, x) => `<label class="chip"><input type="radio" name="${k}" value="${x}" required ${draft[k] === x ? 'checked' : ''}><span>${x}</span></label>`;
-  od.innerHTML = `<button class="x" data-close aria-label="Tutup formulir">×</button><form id="of"><h2 id="ot">Buku untuk siapa?</h2>
-  <label>Tema buku<select name="tema">${themes.map(b => `<option value="${b.id}" ${b.id === draft.tema ? 'selected' : ''}>${b.tema}: ${b.name}</option>`).join('')}</select></label>
+  od.innerHTML = `<button class="x" data-close aria-label="Tutup formulir">×</button><form id="of"><h2 id="ot">Buku untuk siapa?</h2>${stepBar(2)}
+  <input type="hidden" name="tema" value="${now.id}"><div class="chosen"><img src="${base}img/personal/${now.id}.webp" alt="" width="640" height="905"><div><b>${now.name}</b><span>${rp(PS.price)}, PDF ${PS.halaman} halaman</span><button type="button" class="link" data-theme="${now.id}">Lihat contoh atau ganti tema</button></div></div>
   <label>Nama lengkap anak<small>Dicetak di buku, jadi cek ejaannya.</small><input name="nama" required maxlength="40" autocomplete="off" value="${v('nama')}"></label>
   <div class="pair"><label>Nama panggilan<input name="panggilan" required maxlength="16" autocomplete="off" value="${v('panggilan')}"></label><label>Umur<input name="umur" required type="number" inputmode="numeric" min="1" max="12" value="${v('umur')}"></label></div>
   <fieldset><legend>Karakternya</legend><div class="chips">${opt('jk', 'Anak laki-laki')}${opt('jk', 'Anak perempuan')}</div></fieldset>
@@ -89,7 +89,7 @@ const orderText = () => { const b = themes.find(x => x.id === draft.tema); retur
 function review() {
   const b = themes.find(x => x.id === draft.tema), row = (k, t) => `<div><dt>${k}</dt><dd>${esc(t)}</dd></div>`;
   const send = (cls, t) => `<a class="btn ${cls}" id="kirim" href="${esc(wa(orderText()))}" target="_blank" rel="noopener">${t}</a>`;
-  od.innerHTML = `<button class="x" data-close aria-label="Tutup pesanan">×</button><div class="rev"><h2 id="ot" tabindex="-1">Cek pesananmu</h2><dl>${row('Buku', b.name)}${row('Nama di buku', draft.nama)}${row('Panggilan', draft.panggilan)}${row('Umur', draft.umur + ' tahun')}${row('Karakter', draft.jk)}${draft.catatan ? row('Permintaan', draft.catatan) : ''}${row('Kode pesanan', draft.kode)}${row('Total', rp(PS.price))}</dl><button class="link" data-edit>Ubah data</button>
+  od.innerHTML = `<button class="x" data-close aria-label="Tutup pesanan">×</button><div class="rev"><h2 id="ot" tabindex="-1">Cek pesananmu</h2>${stepBar(3)}<dl>${row('Buku', b.name)}${row('Nama di buku', draft.nama)}${row('Panggilan', draft.panggilan)}${row('Umur', draft.umur + ' tahun')}${row('Karakter', draft.jk)}${draft.catatan ? row('Permintaan', draft.catatan) : ''}${row('Kode pesanan', draft.kode)}${row('Total', rp(PS.price))}</dl><button class="link" data-edit>Ubah data</button>
   ${payUrl ? `<h3>1. Bayar di lynk.id</h3><p>Halaman bayar terbuka di tab baru. Pakai email ${esc(draft.email)}, lalu kembali ke sini.</p><a class="btn" id="bayar" href="${payUrl}" target="_blank" rel="noopener">Bayar ${rp(PS.price)}</a><h3>2. Kirim pesanan ke WhatsApp</h3><p>Datamu sudah tertulis di pesannya. Fotonya kamu kirim di chat itu.</p><div id="langkah2">${draft.bayar ? send('', 'Sudah bayar, kirim pesanan') : '<button class="btn" disabled>Bayar dulu, lalu kirim pesanan</button>'}</div>` : `<h3>Kirim pesanan ke WhatsApp</h3><p>Datamu sudah tertulis di pesannya. Kami balas dengan link pembayaran, lalu kamu kirim fotonya di chat itu.</p>${send('', 'Kirim pesanan ke WhatsApp')}`}
   <p class="warn">File PDF, tidak ada buku fisik yang dikirim. Ada kendala? <a href="${esc(wa(`Halo Wondernest, saya butuh bantuan untuk pesanan ${draft.kode}.`))}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a></p></div>`;
   od.scrollTop = 0; $('#ot').focus();
@@ -102,13 +102,15 @@ if (od) {
     if (!draft.kode) draft.kode = 'WN-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), n => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join(''); keep(); review(); });
   od.addEventListener('click', e => { if (e.target.closest('#bayar')) { draft.bayar = true; keep(); setTimeout(review, 400); } if (e.target.closest('#kirim')) { draft.terkirim = true; keep(); } });
 }
+const stepBar = n => `<ol class="stepbar" aria-label="Langkah pesan">${['Lihat contoh', 'Isi data', 'Bayar dan WhatsApp'].map((t, i) => `<li ${i + 1 === n ? 'aria-current="step"' : ''}>${t}</li>`).join('')}</ol>`;
 function openTheme(id) {
   const b = themes.find(x => x.id === id); if (!b) return;
-  show(b.name, PS.samples, i => `${base}contoh/personal-${id}-${i}.webp`, `<p>${b.line}</p><p class="price">${rp(PS.price)} <small>file PDF, usia 3–6 tahun</small></p>${orderBtn(b)}<h3>Yang kamu terima</h3><ul><li>Buku aktivitas PDF A4, ${PS.halaman} halaman</li><li>Karakter si kecil di sampul dan di dalam buku</li><li>Nama si kecil di halaman pembuka dan sertifikat</li><li>Petunjuk dua bahasa, Inggris dan Indonesia</li></ul><p class="warn">Raka di contoh ini karakter buatan AI, bukan pelanggan. Karakter anakmu bergaya kartun 3D: serupa, tapi tidak persis seperti foto.</p>`);
+  if (od.open) od.close(); if (view.open) view.close();
+  show(b.name, PS.samples, i => `${base}contoh/personal-${id}-${i}.webp`, `${stepBar(1)}<p>${b.line}</p><p class="price">${rp(PS.price)} <small>PDF ${PS.halaman} halaman, usia 3–6 tahun</small></p><button class="btn" data-order="${id}">Pilih buku ini</button><h3>Isi bukunya</h3><ul class="isi">${b.isi.map(x => `<li>${x}</li>`).join('')}</ul><h3>Lihat tema lain</h3><div class="menu">${themes.map(x => `<button data-theme="${x.id}" ${x.id === id ? 'aria-current="true"' : ''}><img src="${base}img/personal/${x.id}.webp" alt="" width="640" height="905"><span>${x.tema}</span></button>`).join('')}</div><p class="warn">Raka di contoh ini karakter buatan AI, bukan pelanggan. Di bukumu, gantinya si kecil dengan gaya kartun 3D: serupa, tapi tidak persis seperti foto.</p>`);
 }
 const tg = $('#themes');
 if (tg) {
-  tg.innerHTML = themes.map(b => `<article class="theme"><button class="cover" data-theme="${b.id}" aria-label="Lihat isi ${b.name}"><img src="${base}img/personal/${b.id}.webp" alt="Sampul ${b.name} dengan karakter contoh Raka" loading="lazy" width="640" height="905"></button><div class="txt"><h3>${b.tema}</h3><p>${b.line}</p>${orderBtn(b)}<button class="btn alt" data-theme="${b.id}">Lihat isinya</button></div></article>`).join('');
+  tg.innerHTML = themes.map(b => `<article class="theme"><button class="cover" data-theme="${b.id}" aria-label="Lihat isi ${b.name}"><img src="${base}img/personal/${b.id}.webp" alt="Sampul ${b.name} dengan karakter contoh Raka" loading="lazy" width="640" height="905"></button><div class="txt"><h3>${b.tema}</h3><p>${b.line}</p><button class="btn" data-theme="${b.id}">Lihat contohnya</button></div></article>`).join('');
   if (!themes.length) $$('#personal,[data-personal]').forEach(e => e.hidden = true);
 }
 if (PS) $$('[data-harga-personal]').forEach(e => e.textContent = rp(PS.price));

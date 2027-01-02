@@ -120,3 +120,10 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--cream);max-width:non
 .rev dl{margin:0;background:#fff;border-radius:16px;padding:6px 16px}.rev dl div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--line)}.rev dl div:last-child{border:0}.rev dt{color:var(--soft)}.rev dd{margin:0;font-weight:800;text-align:right;overflow-wrap:anywhere}
 .rev .link{justify-self:start;border:0;background:none;padding:6px 0;color:var(--red);font:600 16px Nunito;text-decoration:underline;cursor:pointer}.rev .btn{width:100%}.rev .warn{margin:0}
 @media(max-width:560px){#order{height:100dvh;max-height:none;border-radius:0}#order form,.rev{padding:20px 18px}}
+
+/* langkah pesan dan menu tema */
+.stepbar{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;counter-reset:s;font-size:15px;color:var(--soft)}.stepbar li{counter-increment:s}.stepbar li::before{content:counter(s) ". "}.stepbar [aria-current]{color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--red)}
+.info .isi{columns:2;column-gap:28px}.isi li{break-inside:avoid}
+.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.menu button{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:500 14px/1.2 Fredoka;display:grid;gap:6px;align-content:start}.menu img{border-radius:6px;border:3px solid transparent}.menu [aria-current] img{border-color:var(--red)}
+.chosen{display:grid;grid-template-columns:74px 1fr;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:12px}.chosen img{border-radius:6px}.chosen div{display:grid;gap:2px}.chosen b{font:600 20px/1.2 Fredoka}.chosen .link{justify-self:start;text-align:left;border:0;background:none;padding:6px 0;color:var(--red);font:600 16px Nunito;text-decoration:underline;cursor:pointer}
+@media(max-width:560px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
