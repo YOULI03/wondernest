@@ -47,14 +47,31 @@ async function pay(btn) {
   if (links.length === cart.length) $('#paynote').innerHTML = 'Bayar satu per satu, ya: ' + links.map(p => `<a href="${p.lynkUrl}">${p.name}</a>`).join(', ');
   else { $('#paynote').textContent = 'Pembayaran belum bisa dibuka. Keranjangmu tetap tersimpan, coba lagi sebentar lagi.'; $('#paynote').className = 'note'; }
 }
-function openBook(id) {
-  const b = get(id), n = b.samples;
-  view.innerHTML = `<button class="x" data-close aria-label="Tutup contoh">×</button><div class="pages"><div class="strip" tabindex="0" aria-label="Contoh halaman ${b.name}">${Array.from({ length: n }, (_, i) => `<div><img src="${base}contoh/${id}-${i + 1}.webp" alt="Contoh halaman ${i + 1} dari ${b.name}" ${i > 1 ? 'loading="lazy"' : ''} width="900" height="1273"></div>`).join('')}</div><div class="nav"><button data-go="-1" aria-label="Halaman sebelumnya">‹</button><span id="pn">1 dari ${n}</span><button data-go="1" aria-label="Halaman berikutnya">›</button></div></div>
-  <div class="info"><h2 id="vt">${b.name}</h2><p>${b.line}</p><p class="price">${rp(b.price)} <small>file PDF, usia 3–5 tahun</small></p><p>${isi(b)}</p><button class="btn" data-add="${id}"></button>${C.showPdfSample ? `<a class="btn alt" href="${base}contoh/contoh-${id}.pdf" download>Unduh contoh gratis (PDF)</a>` : ''}<h3>Yang dilatih</h3><ul>${b.learn.map(x => `<li>${x}</li>`).join('')}</ul><h3>Yang kamu terima</h3><ul>${b.files.map(x => `<li>${x}</li>`).join('')}</ul>${b.info ? `<p class="warn">${b.info}</p>` : ''}</div>`;
+/* jendela contoh: dipakai buku biasa dan buku personal */
+function show(name, n, src, info) {
+  view.innerHTML = `<button class="x" data-close aria-label="Tutup contoh">×</button><div class="pages"><div class="strip" tabindex="0" aria-label="Contoh halaman ${name}">${Array.from({ length: n }, (_, i) => `<div><img src="${src(i + 1)}" alt="Contoh halaman ${i + 1} dari ${name}" ${i > 1 ? 'loading="lazy"' : ''} width="900" height="1273"></div>`).join('')}</div><div class="nav"><button data-go="-1" aria-label="Halaman sebelumnya">‹</button><span id="pn">1 dari ${n}</span><button data-go="1" aria-label="Halaman berikutnya">›</button></div></div><div class="info"><h2 id="vt">${name}</h2>${info}</div>`;
   const s = view.querySelector('.strip'); s.addEventListener('scroll', () => { view.querySelector('#pn').textContent = `${Math.round(s.scrollLeft / s.clientWidth) + 1} dari ${n}`; }, { passive: true });
   s.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); s.scrollBy({ left: d * s.clientWidth }); } });
   marks(); view.showModal(); s.scrollLeft = 0;
 }
+function openBook(id) {
+  const b = get(id);
+  show(b.name, b.samples, i => `${base}contoh/${id}-${i}.webp`, `<p>${b.line}</p><p class="price">${rp(b.price)} <small>file PDF, usia 3–5 tahun</small></p><p>${isi(b)}</p><button class="btn" data-add="${id}"></button>${C.showPdfSample ? `<a class="btn alt" href="${base}contoh/contoh-${id}.pdf" download>Unduh contoh gratis (PDF)</a>` : ''}<h3>Yang dilatih</h3><ul>${b.learn.map(x => `<li>${x}</li>`).join('')}</ul><h3>Yang kamu terima</h3><ul>${b.files.map(x => `<li>${x}</li>`).join('')}</ul>${b.info ? `<p class="warn">${b.info}</p>` : ''}`);
+}
+/* buku personal: pilih tema di sini, lanjut pesan di WhatsApp. Foto anak tidak pernah lewat situs ini. */
+const PS = C.personal, themes = PS && PS.tampil !== false && C.site.whatsapp ? PS.books : [];
+const order = b => `https://wa.me/${C.site.whatsapp}?text=${encodeURIComponent(`Halo Wondernest! Saya mau pesan buku personal ${b.name} (${rp(PS.price)}).\n\nNama panggilan anak: \nUmur: \n\nSaya orang tua/walinya. Mohon kirim formulir izin dan cara mengirim fotonya, ya.`)}`;
+const orderBtn = b => `<a class="btn" href="${order(b)}" target="_blank" rel="noopener">Pesan lewat WhatsApp</a>`;
+function openTheme(id) {
+  const b = themes.find(x => x.id === id); if (!b) return;
+  show(b.name, PS.samples, i => `${base}contoh/personal-${id}-${i}.webp`, `<p>${b.line}</p><p class="price">${rp(PS.price)} <small>file PDF, usia 3–6 tahun</small></p>${orderBtn(b)}<h3>Yang kamu terima</h3><ul><li>Buku aktivitas PDF A4, ${PS.halaman} halaman</li><li>Karakter si kecil di sampul dan di dalam buku</li><li>Nama si kecil di halaman pembuka dan sertifikat</li><li>Petunjuk dua bahasa, Inggris dan Indonesia</li></ul><p class="warn">Raka di contoh ini karakter buatan AI, bukan pelanggan. Karakter anakmu bergaya kartun 3D: serupa, tapi tidak persis seperti foto.</p>`);
+}
+const tg = $('#themes');
+if (tg) {
+  tg.innerHTML = themes.map(b => `<article class="theme"><button class="cover" data-theme="${b.id}" aria-label="Lihat isi ${b.name}"><img src="${base}img/personal/${b.id}.webp" alt="Sampul ${b.name} dengan karakter contoh Raka" loading="lazy" width="640" height="905"></button><div class="txt"><h3>${b.tema}</h3><p>${b.line}</p>${orderBtn(b)}<button class="btn alt" data-theme="${b.id}">Lihat isinya</button></div></article>`).join('');
+  if (!themes.length) $$('#personal,[data-personal]').forEach(e => e.hidden = true);
+}
+if (PS) $$('[data-harga-personal]').forEach(e => e.textContent = rp(PS.price));
 /* kartu buku */
 const grid = $('#books');
 if (grid) {
@@ -89,7 +106,7 @@ function ask() { const q = Q[qi]; game.innerHTML = `<img src="${base}img/${q.who
 if (game && Q.length) ask();
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a'); if (e.target.nodeName === 'DIALOG') return e.target.close(); if (!t) return; const d = t.dataset;
-  if (d.add) add(d.add); else if (d.view) openBook(d.view); else if ('cart' in d) openCart(); else if ('close' in d) t.closest('dialog').close();
+  if (d.add) add(d.add); else if (d.view) openBook(d.view); else if (d.theme) openTheme(d.theme); else if ('cart' in d) openCart(); else if ('close' in d) t.closest('dialog').close();
   else if (d.del) { cart = cart.filter(x => x !== d.del); save(); openCart(); } else if (t.id === 'pay') pay(t);
   else if (d.go) { const s = view.querySelector('.strip'); s.scrollBy({ left: d.go * s.clientWidth, behavior: 'smooth' }); }
   else if (d.pick) { const on = t.getAttribute('aria-pressed') !== 'true'; $$('[data-pick]').forEach(b => b.setAttribute('aria-pressed', on && b === t)); $$('.book').forEach(b => b.classList.toggle('dim', on && b.dataset.id !== d.pick)); if (on) $(`.book[data-id=${d.pick}]`).scrollIntoView({ block: 'nearest' }); }

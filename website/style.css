@@ -99,3 +99,13 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--cream);max-width:non
 @media(min-width:1000px){.packs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fan.n6{padding:28px 0 32px}.fan.n6 img{width:25%;margin-left:-10.5%}.fan.n6 img:first-child{margin-left:0;transform:rotate(-8deg)}.fan.n6 img:nth-child(2){transform:translateY(-8px) rotate(-5deg)}.fan.n6 img:nth-child(3){transform:translateY(-13px) rotate(-2deg)}.fan.n6 img:nth-child(4){transform:translateY(-13px) rotate(2deg)}.fan.n6 img:nth-child(5){transform:translateY(-8px) rotate(5deg)}.fan.n6 img:nth-child(6){transform:rotate(8deg)}
 [data-contact]{display:inline-flex;flex-wrap:wrap;gap:6px 24px}
+
+/* buku personal: produk utama */
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.theme{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}.theme .cover{border-radius:0;box-shadow:none;aspect-ratio:1/1.12}.theme .cover img{height:100%;object-fit:cover;object-position:top}.theme .cover::after{display:none}.theme .cover:hover img{transform:scale(1.03)}.theme .cover img{transition:transform .25s}
+.theme h3{font-size:26px}.theme .txt p{flex:1}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}.ready{background:#fff}.ready .book{background:var(--cream)}
+@media(max-width:900px){.themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.steps.four{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.theme .txt{padding:14px}.theme h3{font-size:21px}.theme .txt p{font-size:15px}.theme .btn{font-size:16px;padding:10px}}
+@media(max-width:1080px){header nav{display:none}.cartbtn{margin-left:auto}}
