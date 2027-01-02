@@ -1,7 +1,7 @@
 /* SATU-SATUNYA FILE YANG PERLU KAMU UBAH UNTUK HARGA, LINK, DAN KONTAK.
    Harga di sini hanya tampilan. Pembeli membayar harga yang tertulis di lynk.id, jadi keduanya harus sama. */
 const CATALOG = {
-  site: { email: '', whatsapp: '', instagram: '', tiktok: '' }, // whatsapp: 62812xxxxxxx. Yang kosong tidak ditampilkan.
+  site: { email: 'wondernestcontact@gmail.com', whatsapp: '6285148390466', instagram: 'wondernest.kid', tiktok: 'wondernest.kid', youtube: 'wondernest.family' }, // whatsapp: 62812xxxxxxx. Yang kosong tidak ditampilkan.
   checkout: 'api',        // 'api' = keranjang jadi satu link lynk.id (butuh LYNK_API_KEY di server). 'link' = pakai lynkUrl per produk.
   showPdfSample: true,    // tombol unduh contoh PDF
   /* Tulis tampil: false untuk menyembunyikan produk yang belum ada di lynk.id. */

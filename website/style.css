@@ -98,3 +98,4 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--cream);max-width:non
 .core{font-weight:800;font-size:15px;margin-bottom:6px}
 @media(min-width:1000px){.packs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fan.n6{padding:28px 0 32px}.fan.n6 img{width:25%;margin-left:-10.5%}.fan.n6 img:first-child{margin-left:0;transform:rotate(-8deg)}.fan.n6 img:nth-child(2){transform:translateY(-8px) rotate(-5deg)}.fan.n6 img:nth-child(3){transform:translateY(-13px) rotate(-2deg)}.fan.n6 img:nth-child(4){transform:translateY(-13px) rotate(2deg)}.fan.n6 img:nth-child(5){transform:translateY(-8px) rotate(5deg)}.fan.n6 img:nth-child(6){transform:rotate(8deg)}
+[data-contact]{display:inline-flex;flex-wrap:wrap;gap:6px 24px}

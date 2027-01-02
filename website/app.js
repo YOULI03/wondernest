@@ -74,7 +74,7 @@ if (here && !one(here)) { const m = $('#isi'); m.innerHTML = `<section class="ba
 const cur = get(document.body.dataset.book);
 if (cur) { const ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: cur.name, description: cur.line, brand: { '@type': 'Brand', name: 'Wondernest' }, image: new URL(cover(cur.id), location.href).href, offers: { '@type': 'Offer', price: cur.price, priceCurrency: 'IDR', availability: 'https://schema.org/InStock', url: location.href.split('#')[0] } }); document.head.append(ld); }
 /* kontak: hanya yang sudah diisi */
-const s = C.site, k = [s.email && `<a href="mailto:${s.email}">${s.email}</a>`, s.whatsapp && `<a href="https://wa.me/${s.whatsapp}">WhatsApp</a>`, s.instagram && `<a href="https://instagram.com/${s.instagram}">Instagram</a>`, s.tiktok && `<a href="https://tiktok.com/@${s.tiktok}">TikTok</a>`].filter(Boolean).join('');
+const s = C.site, k = [s.email && `<a href="mailto:${s.email}">${s.email}</a>`, s.whatsapp && `<a href="https://wa.me/${s.whatsapp}">WhatsApp</a>`, s.instagram && `<a href="https://instagram.com/${s.instagram}">Instagram</a>`, s.tiktok && `<a href="https://tiktok.com/@${s.tiktok}">TikTok</a>`, s.youtube && `<a href="https://youtube.com/@${s.youtube}">YouTube</a>`].filter(Boolean).join('');
 $$('[data-contact]').forEach(e => e.innerHTML = k);
 /* main sebentar */
 const Q = [
