@@ -127,3 +127,5 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--cream);max-width:non
 .menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.menu button{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:500 14px/1.2 Fredoka;display:grid;gap:6px;align-content:start}.menu img{border-radius:6px;border:3px solid transparent}.menu [aria-current] img{border-color:var(--red)}
 .chosen{display:grid;grid-template-columns:74px 1fr;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:12px}.chosen img{border-radius:6px}.chosen div{display:grid;gap:2px}.chosen b{font:600 20px/1.2 Fredoka}.chosen .link{justify-self:start;text-align:left;border:0;background:none;padding:6px 0;color:var(--red);font:600 16px Nunito;text-decoration:underline;cursor:pointer}
 @media(max-width:560px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.bayar{display:grid;gap:8px;justify-items:end}.bayar .btn{padding:8px 16px;font-size:16px;min-height:44px}

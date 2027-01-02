@@ -27,11 +27,11 @@ function offer() {
   return o.filter(x => x.diff < 0).sort((a, b) => a.diff - b.diff)[0] || o.filter(x => x.miss.length === 1).sort((a, b) => a.diff - b.diff)[0];
 }
 function openCart(msg = '') {
-  const items = cart.map(get), total = items.reduce((s, p) => s + p.price, 0), n = items.length, o = n && offer();
+  const items = cart.map(get), total = items.reduce((s, p) => s + p.price, 0), n = items.length, o = n && offer(), pisah = C.checkout === 'link' && n > 1 && items.every(p => p.lynkUrl);
   let tip = '';
   if (o) tip = `<div class="tip"><b>${o.diff < 0 ? `${o.b.name} lebih hemat ${rp(-o.diff)}.` : `Tambah ${rp(o.diff)}, dapat juga ${o.miss.map(x => one(x).name).join(' dan ')}.`}</b>${o.diff < 0 && o.miss.length ? ` Dapat juga ${o.miss.map(x => one(x).name).join(' dan ')}.` : ''}<button class="btn" data-add="${o.b.id}" data-label="Ganti ke paket, ${rp(o.b.price)}"></button></div>`;
-  box.innerHTML = `<button class="x" data-close aria-label="Tutup keranjang">×</button><h2 id="ct">Keranjang</h2><div class="lines">${n ? items.map(i => `<div class="line"><img src="${cover(i.id)}" alt="" width="58"><div><b>${i.name}</b><br><button data-del="${i.id}">Hapus</button></div><b>${rp(i.price)}</b></div>`).join('') + tip : `<div class="none"><img src="${base}img/bunny-thinking.webp" alt=""><p>Belum ada buku di sini.</p><button class="btn alt" data-close>Pilih buku</button></div>`}</div>
-  ${n ? `<div class="sum"><div><span>Total</span><span class="price">${rp(total)}</span></div><button class="btn" id="pay">Lanjut bayar di lynk.id</button><p id="paynote">${msg || 'Pembayaran diproses lynk.id. Biaya metode pembayaran, jika ada, tampil di sana. Ini file PDF, tidak ada buku yang dikirim.'}</p></div>` : ''}`;
+  box.innerHTML = `<button class="x" data-close aria-label="Tutup keranjang">×</button><h2 id="ct">Keranjang</h2><div class="lines">${n ? items.map(i => `<div class="line"><img src="${cover(i.id)}" alt="" width="58"><div><b>${i.name}</b><br><button data-del="${i.id}">Hapus</button></div><div class="bayar"><b>${rp(i.price)}</b>${pisah ? `<a class="btn" href="${i.lynkUrl}" target="_blank" rel="noopener" aria-label="Bayar ${i.name}">Bayar</a>` : ''}</div></div>`).join('') + tip : `<div class="none"><img src="${base}img/bunny-thinking.webp" alt=""><p>Belum ada buku di sini.</p><button class="btn alt" data-close>Pilih buku</button></div>`}</div>
+  ${n ? `<div class="sum"><div><span>Total</span><span class="price">${rp(total)}</span></div>${pisah ? '<p><b>Tiap produk dibayar terpisah di lynk.id.</b> Tekan Bayar di masing-masing produk. Halaman bayarnya terbuka di tab baru.</p>' : '<button class="btn" id="pay">Lanjut bayar di lynk.id</button>'}<p id="paynote">${msg || 'Pembayaran diproses lynk.id. Biaya metode pembayaran, jika ada, tampil di sana. Ini file PDF, tidak ada buku yang dikirim.'}</p></div>` : ''}`;
   marks(); if (!box.open) box.showModal();
 }
 async function pay(btn) {
