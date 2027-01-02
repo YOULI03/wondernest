@@ -109,3 +109,14 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--cream);max-width:non
 @media(max-width:760px){.steps.four{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.theme .txt{padding:14px}.theme h3{font-size:21px}.theme .txt p{font-size:15px}.theme .btn{font-size:16px;padding:10px}}
 @media(max-width:1080px){header nav{display:none}.cartbtn{margin-left:auto}}
+
+/* formulir buku personal */
+#order{width:min(560px,100vw);max-height:min(94dvh,900px);border-radius:var(--r);margin:auto;overflow:auto}#order .x{position:sticky;display:block;top:12px;right:auto;margin:12px 12px -58px auto}
+#order form,.rev{padding:26px;display:grid;gap:18px}#order h2{font-size:28px;padding-right:50px;outline:0}#order label,#order legend{font-weight:800;display:grid;gap:6px}#order small{font:600 15px/1.4 Nunito;color:var(--soft)}
+#order input:not([type=radio],[type=checkbox]),#order select,#order textarea{width:100%;min-height:50px;padding:11px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:600 17px/1.4 Nunito}
+.pair{align-items:start;display:grid;grid-template-columns:1.6fr 1fr;gap:14px}#order fieldset{border:0;padding:0;margin:0}#order legend{padding:0;margin-bottom:8px}.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}.chip input{position:absolute;inset:0;opacity:0;cursor:pointer}.chip span{display:block;padding:11px 18px;border:2px solid var(--ink);border-radius:99px;background:#fff;font:500 17px Fredoka}.chip input:checked+span{background:var(--ink);color:#fff}.chip input:focus-visible+span{outline:3px solid #2f6485;outline-offset:3px}
+#order .tick{grid-template-columns:26px 1fr;gap:12px;font-weight:600;font-size:16px;align-items:start}.tick input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--red)}
+.rev dl{margin:0;background:#fff;border-radius:16px;padding:6px 16px}.rev dl div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--line)}.rev dl div:last-child{border:0}.rev dt{color:var(--soft)}.rev dd{margin:0;font-weight:800;text-align:right;overflow-wrap:anywhere}
+.rev .link{justify-self:start;border:0;background:none;padding:6px 0;color:var(--red);font:600 16px Nunito;text-decoration:underline;cursor:pointer}.rev .btn{width:100%}.rev .warn{margin:0}
+@media(max-width:560px){#order{height:100dvh;max-height:none;border-radius:0}#order form,.rev{padding:20px 18px}}

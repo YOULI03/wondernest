@@ -4,10 +4,11 @@ const CATALOG = {
   site: { email: 'wondernestcontact@gmail.com', whatsapp: '6285148390466', instagram: 'wondernest.kid', tiktok: 'wondernest.kid', youtube: 'wondernest.family' }, // whatsapp: 62812xxxxxxx. Yang kosong tidak ditampilkan.
   checkout: 'api',        // 'api' = keranjang jadi satu link lynk.id (butuh LYNK_API_KEY di server). 'link' = pakai lynkUrl per produk.
   showPdfSample: true,    // tombol unduh contoh PDF
-  /* BUKU PERSONAL: produk utama, dipesan lewat WhatsApp (nomornya di site.whatsapp). Satu harga untuk semua tema.
+  /* BUKU PERSONAL: produk utama. Pembeli isi data dan bayar di situs, lalu datanya terkirim ke WhatsApp (site.whatsapp).
+     lynkUrl: link produk Buku Personal di lynk.id. Selama kosong, pesanan tetap masuk ke WhatsApp dan link bayar dikirim lewat chat.
      Sampul: img/personal/ID.webp. Contoh halaman: contoh/personal-ID-1.webp sampai -5. */
   personal: {
-    price: 24000, halaman: 12, samples: 5, tampil: true,
+    price: 24000, lynkUrl: '', halaman: 12, samples: 5, tampil: true,
     books: [
       { id: 'ramadan', name: 'My Happy Ramadan', tema: 'Ramadan', line: 'Lentera puasa 30 hari, bintang salat, dan bingo kebaikan.' },
       { id: 'hewan', name: 'My Animal Friends', tema: 'Hewan', line: 'Si kecil pakai kostum singa, panda, dan gajah.' },

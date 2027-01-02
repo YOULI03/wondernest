@@ -58,10 +58,50 @@ function openBook(id) {
   const b = get(id);
   show(b.name, b.samples, i => `${base}contoh/${id}-${i}.webp`, `<p>${b.line}</p><p class="price">${rp(b.price)} <small>file PDF, usia 3–5 tahun</small></p><p>${isi(b)}</p><button class="btn" data-add="${id}"></button>${C.showPdfSample ? `<a class="btn alt" href="${base}contoh/contoh-${id}.pdf" download>Unduh contoh gratis (PDF)</a>` : ''}<h3>Yang dilatih</h3><ul>${b.learn.map(x => `<li>${x}</li>`).join('')}</ul><h3>Yang kamu terima</h3><ul>${b.files.map(x => `<li>${x}</li>`).join('')}</ul>${b.info ? `<p class="warn">${b.info}</p>` : ''}`);
 }
-/* buku personal: pilih tema di sini, lanjut pesan di WhatsApp. Foto anak tidak pernah lewat situs ini. */
+/* buku personal: isi data di sini, bayar di lynk.id, lalu datanya dikirim ke WhatsApp. Foto anak tidak pernah lewat situs ini. */
 const PS = C.personal, themes = PS && PS.tampil !== false && C.site.whatsapp ? PS.books : [];
-const order = b => `https://wa.me/${C.site.whatsapp}?text=${encodeURIComponent(`Halo Wondernest! Saya mau pesan buku personal ${b.name} (${rp(PS.price)}).\n\nNama panggilan anak: \nUmur: \n\nSaya orang tua/walinya. Mohon kirim formulir izin dan cara mengirim fotonya, ya.`)}`;
-const orderBtn = b => `<a class="btn" href="${order(b)}" target="_blank" rel="noopener">Pesan lewat WhatsApp</a>`;
+const payUrl = PS && /^https:\/\/([\w-]+\.)*lynk\.id\//.test(PS.lynkUrl) ? PS.lynkUrl : '';
+const orderBtn = b => `<button class="btn" data-order="${b.id}">Pesan buku ini</button>`;
+const wa = t => `https://wa.me/${C.site.whatsapp}?text=${encodeURIComponent(t)}`, esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+/* isian hanya disimpan sementara di tab ini, supaya tidak hilang saat pembeli membuka lynk.id */
+let draft = {}; try { draft = JSON.parse(sessionStorage.wnOrder || '{}'); } catch {}
+const keep = () => { try { sessionStorage.wnOrder = JSON.stringify(draft); } catch {} };
+if (themes.length) document.body.insertAdjacentHTML('beforeend', '<dialog id="order" aria-labelledby="ot"></dialog>');
+const od = $('#order');
+function openOrder(id) {
+  if (id && draft.terkirim) draft = { ortu: draft.ortu, email: draft.email };
+  if (id) draft.tema = id;
+  const v = k => esc(draft[k] || ''), opt = (k, x) => `<label class="chip"><input type="radio" name="${k}" value="${x}" required ${draft[k] === x ? 'checked' : ''}><span>${x}</span></label>`;
+  od.innerHTML = `<button class="x" data-close aria-label="Tutup formulir">×</button><form id="of"><h2 id="ot">Buku untuk siapa?</h2>
+  <label>Tema buku<select name="tema">${themes.map(b => `<option value="${b.id}" ${b.id === draft.tema ? 'selected' : ''}>${b.tema}: ${b.name}</option>`).join('')}</select></label>
+  <label>Nama lengkap anak<small>Dicetak di buku, jadi cek ejaannya.</small><input name="nama" required maxlength="40" autocomplete="off" value="${v('nama')}"></label>
+  <div class="pair"><label>Nama panggilan<input name="panggilan" required maxlength="16" autocomplete="off" value="${v('panggilan')}"></label><label>Umur<input name="umur" required type="number" inputmode="numeric" min="1" max="12" value="${v('umur')}"></label></div>
+  <fieldset><legend>Karakternya</legend><div class="chips">${opt('jk', 'Anak laki-laki')}${opt('jk', 'Anak perempuan')}</div></fieldset>
+  <label>Ciri khas atau permintaan<small>Boleh dikosongkan. Contoh: pakai kacamata, rambut keriting, berhijab.</small><textarea name="catatan" rows="2" maxlength="200">${v('catatan')}</textarea></label>
+  <label>Nama orang tua atau wali<input name="ortu" required maxlength="40" autocomplete="name" value="${v('ortu')}"></label>
+  ${payUrl ? `<label>Email<small>Pakai email yang sama saat membayar di lynk.id, supaya pembayaranmu mudah dicocokkan.</small><input name="email" required type="email" maxlength="80" autocomplete="email" value="${v('email')}"></label>` : ''}
+  <label class="tick"><input type="checkbox" name="izin" required ${draft.izin ? 'checked' : ''}><span>Saya orang tua atau wali anak ini. Saya mengizinkan fotonya diproses dengan layanan AI untuk membuat buku ini. <a href="${base}kebijakan.html#foto" target="_blank">Aturan foto anak</a></span></label>
+  <label class="tick"><input type="checkbox" name="promo" ${draft.promo ? 'checked' : ''}><span>Karakter dan nama panggilannya boleh ditampilkan di media sosial Wondernest. Ini boleh dikosongkan.</span></label>
+  <button class="btn">${payUrl ? `Lanjut bayar ${rp(PS.price)}` : 'Cek pesanan'}</button></form>`;
+  if (view.open) view.close(); if (!od.open) od.showModal(); od.scrollTop = 0;
+}
+const orderText = () => { const b = themes.find(x => x.id === draft.tema); return ['Halo Wondernest! Saya mau pesan buku personal.', '', `Kode pesanan: ${draft.kode}`, `Buku: ${b.name} (${b.tema})`, `Harga: ${rp(PS.price)}, PDF ${PS.halaman} halaman`, '', `Nama lengkap anak: ${draft.nama}`, `Nama panggilan: ${draft.panggilan}`, `Umur: ${draft.umur} tahun`, `Karakter: ${draft.jk}`, `Ciri khas/permintaan: ${draft.catatan || '-'}`, '', `Orang tua/wali: ${draft.ortu}`, 'Izin pembuatan buku: ya', `Izin promosi: ${draft.promo ? 'ya' : 'tidak'}`, '', payUrl ? `Saya sudah membayar lewat lynk.id dengan email ${draft.email}.` : 'Mohon kirim link pembayarannya, ya.', payUrl ? 'Setelah ini saya kirim foto anaknya di sini.' : ''].join('\n').trim(); };
+function review() {
+  const b = themes.find(x => x.id === draft.tema), row = (k, t) => `<div><dt>${k}</dt><dd>${esc(t)}</dd></div>`;
+  const send = (cls, t) => `<a class="btn ${cls}" id="kirim" href="${esc(wa(orderText()))}" target="_blank" rel="noopener">${t}</a>`;
+  od.innerHTML = `<button class="x" data-close aria-label="Tutup pesanan">×</button><div class="rev"><h2 id="ot" tabindex="-1">Cek pesananmu</h2><dl>${row('Buku', b.name)}${row('Nama di buku', draft.nama)}${row('Panggilan', draft.panggilan)}${row('Umur', draft.umur + ' tahun')}${row('Karakter', draft.jk)}${draft.catatan ? row('Permintaan', draft.catatan) : ''}${row('Kode pesanan', draft.kode)}${row('Total', rp(PS.price))}</dl><button class="link" data-edit>Ubah data</button>
+  ${payUrl ? `<h3>1. Bayar di lynk.id</h3><p>Halaman bayar terbuka di tab baru. Pakai email ${esc(draft.email)}, lalu kembali ke sini.</p><a class="btn" id="bayar" href="${payUrl}" target="_blank" rel="noopener">Bayar ${rp(PS.price)}</a><h3>2. Kirim pesanan ke WhatsApp</h3><p>Datamu sudah tertulis di pesannya. Fotonya kamu kirim di chat itu.</p><div id="langkah2">${draft.bayar ? send('', 'Sudah bayar, kirim pesanan') : '<button class="btn" disabled>Bayar dulu, lalu kirim pesanan</button>'}</div>` : `<h3>Kirim pesanan ke WhatsApp</h3><p>Datamu sudah tertulis di pesannya. Kami balas dengan link pembayaran, lalu kamu kirim fotonya di chat itu.</p>${send('', 'Kirim pesanan ke WhatsApp')}`}
+  <p class="warn">File PDF, tidak ada buku fisik yang dikirim. Ada kendala? <a href="${esc(wa(`Halo Wondernest, saya butuh bantuan untuk pesanan ${draft.kode}.`))}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a></p></div>`;
+  od.scrollTop = 0; $('#ot').focus();
+}
+if (od) {
+  const read = () => { const f = new FormData($('#of')); ['tema', 'nama', 'panggilan', 'umur', 'jk', 'catatan', 'ortu', 'email'].forEach(k => { draft[k] = String(f.get(k) || '').trim(); }); draft.izin = f.has('izin'); draft.promo = f.has('promo'); keep(); };
+  od.addEventListener('input', read);
+  od.addEventListener('submit', e => { e.preventDefault(); read();
+    const kosong = ['nama', 'panggilan', 'ortu'].find(k => !draft[k]); if (kosong) { const el = e.target.elements[kosong]; el.value = ''; return el.reportValidity(); }
+    if (!draft.kode) draft.kode = 'WN-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), n => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join(''); keep(); review(); });
+  od.addEventListener('click', e => { if (e.target.closest('#bayar')) { draft.bayar = true; keep(); setTimeout(review, 400); } if (e.target.closest('#kirim')) { draft.terkirim = true; keep(); } });
+}
 function openTheme(id) {
   const b = themes.find(x => x.id === id); if (!b) return;
   show(b.name, PS.samples, i => `${base}contoh/personal-${id}-${i}.webp`, `<p>${b.line}</p><p class="price">${rp(PS.price)} <small>file PDF, usia 3–6 tahun</small></p>${orderBtn(b)}<h3>Yang kamu terima</h3><ul><li>Buku aktivitas PDF A4, ${PS.halaman} halaman</li><li>Karakter si kecil di sampul dan di dalam buku</li><li>Nama si kecil di halaman pembuka dan sertifikat</li><li>Petunjuk dua bahasa, Inggris dan Indonesia</li></ul><p class="warn">Raka di contoh ini karakter buatan AI, bukan pelanggan. Karakter anakmu bergaya kartun 3D: serupa, tapi tidak persis seperti foto.</p>`);
@@ -105,8 +145,8 @@ let qi = 0; const game = $('#game'), names = { 'apple.svg': 'apel', 'pear.svg': 
 function ask() { const q = Q[qi]; game.innerHTML = `<img src="${base}img/${q.who}.webp" alt=""><div class="q"><h3>${q.q}</h3>${q.show ? `<div class="show">${q.show.map(x => `<img src="${base}img/${x}.svg" alt="bebek">`).join('')}</div>` : ''}<div class="opts ${q.o.length > 3 ? 'four' : ''}">${q.o.map((o, i) => `<button data-ans="${i}">${o.endsWith('.svg') ? `<img src="${base}img/${o}" alt="${names[o]}">` : o}</button>`).join('')}</div><div class="say" role="status"></div><div class="cta"></div></div>`; }
 if (game && Q.length) ask();
 document.addEventListener('click', e => {
-  const t = e.target.closest('button,a'); if (e.target.nodeName === 'DIALOG') return e.target.close(); if (!t) return; const d = t.dataset;
-  if (d.add) add(d.add); else if (d.view) openBook(d.view); else if (d.theme) openTheme(d.theme); else if ('cart' in d) openCart(); else if ('close' in d) t.closest('dialog').close();
+  const t = e.target.closest('button,a'); if (e.target.nodeName === 'DIALOG') return e.target.id === 'order' ? undefined : e.target.close(); if (!t) return; const d = t.dataset;
+  if (d.add) add(d.add); else if (d.order) openOrder(d.order); else if ('edit' in d) openOrder(); else if (d.view) openBook(d.view); else if (d.theme) openTheme(d.theme); else if ('cart' in d) openCart(); else if ('close' in d) t.closest('dialog').close();
   else if (d.del) { cart = cart.filter(x => x !== d.del); save(); openCart(); } else if (t.id === 'pay') pay(t);
   else if (d.go) { const s = view.querySelector('.strip'); s.scrollBy({ left: d.go * s.clientWidth, behavior: 'smooth' }); }
   else if (d.pick) { const on = t.getAttribute('aria-pressed') !== 'true'; $$('[data-pick]').forEach(b => b.setAttribute('aria-pressed', on && b === t)); $$('.book').forEach(b => b.classList.toggle('dim', on && b.dataset.id !== d.pick)); if (on) $(`.book[data-id=${d.pick}]`).scrollIntoView({ block: 'nearest' }); }
