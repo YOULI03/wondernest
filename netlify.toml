@@ -1,0 +1,9 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The site lives in website/. It is plain HTML/CSS/JS, so there is no build command.
+# Paths below are relative to `base`. Redirects and headers are in website/netlify.toml,
+# which Netlify reads because it is in the base directory.
+[build]
+  base = "website"
+  publish = "."
+  functions = "netlify/functions"
