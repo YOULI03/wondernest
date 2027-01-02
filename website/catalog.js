@@ -1,30 +1,51 @@
 /* SATU-SATUNYA FILE YANG PERLU KAMU UBAH UNTUK HARGA, LINK, DAN KONTAK.
    Harga di sini hanya tampilan. Pembeli membayar harga yang tertulis di lynk.id, jadi keduanya harus sama. */
 const CATALOG = {
-  site: { email: '', whatsapp: '', instagram: '', tiktok: '' }, // whatsapp: 62812xxxxxxx. Yang kosong tidak ditampilkan.
+  site: { email: 'wondernestcontact@gmail.com', whatsapp: '6285148390466', instagram: 'wondernest.kid', tiktok: 'wondernest.kid', youtube: 'wondernest.family' }, // whatsapp: 62812xxxxxxx. Yang kosong tidak ditampilkan.
   checkout: 'api',        // 'api' = keranjang jadi satu link lynk.id (butuh LYNK_API_KEY di server). 'link' = pakai lynkUrl per produk.
   showPdfSample: true,    // tombol unduh contoh PDF
-  bundle: {
-    id: 'paket', name: 'Paket 4 Buku Wondernest', price: 62900, blockId: '', lynkUrl: '',
-    note: '200 halaman, 171 aktivitas, 15 file PDF'
-  },
+  /* Tulis tampil: false untuk menyembunyikan produk yang belum ada di lynk.id. */
+  bundles: [
+    /* Urutkan dari paket kecil ke besar. Harga paket di bawah masih usulan. */
+    { id: 'paket123', name: 'Paket 3 Buku (001–003)', price: 49900, blockId: '', lynkUrl: '', tampil: true,
+      contains: ['preschool', 'thinkers', 'math'], note: '150 halaman dan 128 aktivitas: dasar prasekolah, berpikir, dan berhitung.' },
+    { id: 'paket456', name: 'Paket 3 Buku (004–006)', price: 59900, blockId: '', lynkUrl: '', tampil: true,
+      contains: ['phonics', 'busy', 'feelings'], note: '150 halaman, 129 aktivitas, dan 268 kartu: huruf dan bunyi, main kartu, dan mengenal perasaan.' },
+    { id: 'paket6', name: 'Paket Lengkap 6 Buku (001–006)', price: 97900, blockId: '', lynkUrl: '', tampil: true,
+      contains: ['preschool', 'thinkers', 'math', 'phonics', 'busy', 'feelings'], note: '300 halaman, 257 aktivitas, dan 268 kartu: seluruh Core Collection.' }
+  ],
   books: [
-    { id: 'preschool', name: 'My First Preschool Workbook', short: 'Dasar prasekolah', price: 19000, blockId: '', lynkUrl: '', samples: 5, color: 'yellow', acts: 42,
+    { id: 'preschool', core: '001 Preschool Foundations', name: 'My First Preschool Workbook', short: 'Dasar prasekolah', price: 19000, blockId: '', lynkUrl: '', tampil: true, samples: 5, color: 'yellow', acts: 42,
       line: 'Garis, huruf, angka, bentuk, dan warna. Cocok untuk buku pertama.', like: 'Baru mulai belajar',
       learn: ['Menebalkan garis lurus dan lengkung', 'Mengenal huruf A–Z dan angka 1–10', 'Bentuk, warna, mencocokkan, dan pola', 'Perasaan dan kebiasaan sehari-hari'],
       files: ['Workbook A4, 50 halaman', 'Panduan orang tua', 'Kunci jawaban'] },
-    { id: 'thinkers', name: 'Little Thinkers', short: 'Latihan berpikir', price: 19000, blockId: '', lynkUrl: '', samples: 6, color: 'pink', acts: 43,
+    { id: 'thinkers', core: '002 Cognitive Development', name: 'Little Thinkers', short: 'Latihan berpikir', price: 19000, blockId: '', lynkUrl: '', tampil: true, samples: 6, color: 'pink', acts: 43,
       line: 'Cari perbedaan, ingat gambar, dan pecahkan teka-teki kecil.', like: 'Suka tebak-tebakan',
       learn: ['Mengamati dan mencari perbedaan', 'Permainan ingatan: lihat, tutup, jawab', 'Mengelompokkan dan mengurutkan cerita', 'Letak, arah, dan teka-teki sederhana'],
       files: ['Workbook A4, 50 halaman', 'Workbook US Letter, isi sama', 'Panduan orang tua', 'Kunci jawaban'] },
-    { id: 'math', name: 'Early Math Adventures', short: 'Matematika awal', price: 19000, blockId: '', lynkUrl: '', samples: 6, color: 'sage', acts: 43,
+    { id: 'math', core: '003 Early Mathematics', name: 'Early Math Adventures', short: 'Matematika awal', price: 19000, blockId: '', lynkUrl: '', tampil: true, samples: 6, color: 'sage', acts: 43,
       line: 'Berhitung, membandingkan, mengukur, lalu tambah dan kurang bergambar.', like: 'Senang berhitung',
       learn: ['Mengenal angka 1–20', 'Lebih, kurang, dan sama', 'Bentuk, pola, panjang, dan berat', 'Tambah dan kurang pertama dengan gambar'],
       files: ['Workbook A4, 50 halaman', 'Workbook US Letter, isi sama', 'Panduan orang tua', 'Kunci jawaban'] },
-    { id: 'phonics', name: 'Alphabet & Phonics Adventures', short: 'Huruf dan bunyi', price: 19000, blockId: '', lynkUrl: '', samples: 6, color: 'blue', acts: 43,
+    { id: 'phonics', core: '004 Early Literacy', name: 'Alphabet & Phonics Adventures', short: 'Huruf dan bunyi', price: 19000, blockId: '', lynkUrl: '', tampil: true, samples: 6, color: 'blue', acts: 43,
       line: 'Huruf A–Z dan bunyi awal kata bahasa Inggris.', like: 'Penasaran bahasa Inggris',
       learn: ['Huruf besar dan kecil A–Z', 'Menebalkan dan menulis huruf', 'Mendengar bunyi awal kata Inggris', 'Kosakata bergambar dengan arti Indonesia'],
-      files: ['Workbook A4, 50 halaman', 'Workbook US Letter, isi sama', 'Panduan orang tua dengan tabel 26 bunyi', 'Kunci jawaban'] }
+      files: ['Workbook A4, 50 halaman', 'Workbook US Letter, isi sama', 'Panduan orang tua dengan tabel 26 bunyi', 'Kunci jawaban'] },
+    { id: 'busy', core: '005 Interactive Learning', name: 'Montessori Busy Book', short: 'Papan dan kartu', price: 24900, blockId: '', lynkUrl: '', tampil: true, samples: 6, color: 'sand', acts: 43, extra: '192 kartu',
+      line: 'Mencocokkan, memilah, dan menyusun kartu. Kartunya bisa dimainkan berulang.', like: 'Suka mencocokkan',
+      learn: ['Mencocokkan gambar, warna, bentuk, dan bayangan', 'Memilah dan mengelompokkan benda', 'Pola, urutan, dan puzzle', 'Kegiatan sehari-hari seperti memakai baju'],
+      files: ['Workbook A4, 50 halaman', 'Workbook US Letter, isi sama', '192 kartu gunting dan petunjuk cetak', 'Panduan orang tua', 'Kunci jawaban'],
+      info: 'Terinspirasi metode Montessori, bukan produk resmi atau bersertifikat Montessori. Orang dewasa yang menggunting kartu. Kartu bukan untuk anak di bawah 3 tahun.' },
+    { id: 'feelings', core: '006 Social & Emotional Learning', name: 'Little Hearts, Big Feelings', short: 'Mengenal perasaan', price: 24900, blockId: '', lynkUrl: '', tampil: true, samples: 6, color: 'yellow', acts: 43, extra: '76 kartu',
+      line: 'Mengenal delapan perasaan lewat gambar, warna, dan cerita pendek.', like: 'Lagi banyak perasaan',
+      learn: ['Senang, sedih, marah, takut, terkejut, tenang, kesal, bersemangat', 'Petunjuk perasaan di wajah dan tubuh', 'Bilang “aku merasa…” dan “aku butuh…”', 'Berbagi, bergantian, dan berhenti sejenak'],
+      files: ['Workbook A4, 50 halaman', 'Workbook US Letter, isi sama', '76 kartu perasaan dalam 5 set', 'Panduan orang tua', 'Panduan aktivitas untuk tiap halaman'],
+      info: 'Buku belajar dan bermain, bukan tes, terapi, atau pengganti psikolog dan dokter. Orang dewasa yang menggunting kartu. Kartu bukan untuk anak di bawah 3 tahun.' },
+    { id: 'lifeskills', name: 'Little Life Skills', short: 'Latihan mandiri', price: 24900, blockId: '', lynkUrl: '', tampil: true, samples: 6, color: 'clay', acts: 43, extra: '39 kartu', baru: true,
+      line: 'Cuci tangan, pakai sepatu, merapikan mainan, sampai minta bantuan.', like: 'Maunya “aku sendiri!”',
+      learn: ['Merawat diri: tangan, gigi, baju, dan sepatu', 'Rutinitas pagi, bermain, dan tidur', 'Membantu di rumah dan kebiasaan makan', 'Benda aman, aman di jalan, dan meminta bantuan'],
+      files: ['Workbook A4, 50 halaman', 'Workbook US Letter, isi sama', '39 kartu dan 4 daftar rutinitas bergambar', 'Versi bahasa Inggris saja (A4)', 'Panduan orang tua', 'Panduan aktivitas dengan jawaban'],
+      info: 'Selalu didampingi orang dewasa. Orang dewasa yang menggunting kartu, memotong makanan, dan memegang benda panas. Kartu bukan untuk anak di bawah 3 tahun.' }
   ]
 };
 if (typeof module !== 'undefined') module.exports = CATALOG;

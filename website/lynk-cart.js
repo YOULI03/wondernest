@@ -5,7 +5,7 @@ const CATALOG = require('./catalog.js');
 module.exports = async function createCart(ids) {
   const key = process.env.LYNK_API_KEY;
   if (!key) return { status: 503, body: { error: 'NOT_CONFIGURED' } };
-  const all = [CATALOG.bundle, ...CATALOG.books];
+  const all = [...CATALOG.bundles, ...CATALOG.books].filter(p => p.tampil !== false);
   const wanted = [...new Set(Array.isArray(ids) ? ids : [])];
   const picked = wanted.map(id => all.find(p => p.id === id));
   if (!picked.length || picked.some(p => !p)) return { status: 400, body: { error: 'BAD_ITEMS' } };
